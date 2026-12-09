@@ -21,6 +21,12 @@ def validate(line):
         raise ValueError("entry must be exactly 89 characters, got %d" % len(line))
     if line != line.strip():
         raise ValueError("entry must not have leading/trailing whitespace")
+    if not line.startswith("small refactor:"):
+        raise ValueError("entry must start with 'small refactor:'")
+    if "214 files" not in line:
+        raise ValueError("entry must mention '214 files'")
+    if "\t" in line:
+        raise ValueError("entry must not contain tab characters")
     for ch in line:
         if ord(ch) < 32 or ord(ch) == 127:
             raise ValueError("entry must not contain control characters")
